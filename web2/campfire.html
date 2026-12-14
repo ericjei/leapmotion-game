@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桌邊營火與迷霧探險物語 — 3D Leap Motion 桌面守護版</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="label-layer"></div>
+
+  <!-- 左上狀態列 -->
+  <div id="hud-top-left">
+    <div class="hud-pill">
+      <span id="hud-day">🕯️ 第 1 天 · 永夜孤火</span>
+      <span>|</span>
+      <span id="hud-wood">🪵 0 (+0/s)</span>
+      <span id="hud-soul">🔮 0</span>
+      <span id="hud-radius">🔥 5.0 cm</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="btn-audio" class="hud-btn">🔇 音效關</button>
+      <button id="btn-center-cam" class="hud-btn" title="快捷鍵 Space：將鏡頭拉回中央營火">🎯 回到營火 [Space]</button>
+      <button id="btn-leap-status" class="hud-btn" title="自動嘗試連線 ws://localhost:6437/v6.json；點擊可手動重連或測試捏合脈衝">🖐️ Leap Motion 搜尋連線中...</button>
+      <button id="btn-reset" class="hud-btn">🔄 重置</button>
+    </div>
+  </div>
+
+  <!-- 旅人小人基礎教學任務卡 -->
+  <div id="tutorial-card">
+    <div class="tut-title" id="tut-title">🧑 旅人小人 · 荒野求生教學 (1/4)</div>
+    <div class="tut-body" id="tut-body">點擊外圍的常青松樹砍伐木頭。</div>
+  </div>
+
+  <!-- 右上火坑熱度錶盤 -->
+  <div id="hud-top-right">
+    <div class="dial-box">
+      <svg id="dial-svg" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" />
+        <circle id="dial-arc" cx="40" cy="40" r="35" fill="none" stroke="#f59e0b" stroke-width="5"
+                stroke-dasharray="220" stroke-dashoffset="175" stroke-linecap="round" />
+      </svg>
+      <div style="font-size:17px;">🔥</div>
+      <div id="dial-pct" style="font-size:13px; font-weight:700; color:#fde68a;">20%</div>
+    </div>
+    <div class="dial-label">火坑熱度</div>
+  </div>
+
+  <!-- 下方中央：手勢武器／工具切換 -->
+  <div id="tool-dock">
+    <div class="tool-slot selected" data-tool="grab">
+      <span>✊ 聚力抓取</span>
+      <span class="tool-key">[1] 抓丟木/怪/建築</span>
+    </div>
+    <div class="tool-slot" data-tool="bow">
+      <span>🏹 光矢拉弓</span>
+      <span class="tool-key">[2] 拉弦射擊飛蛾</span>
+    </div>
+    <div class="tool-slot" data-tool="claw">
+      <span>⚔️ 焰爪斬擊</span>
+      <span class="tool-key">[3] 揮掃連擊斬殺</span>
+    </div>
+    <div class="tool-slot" data-tool="pit">
+      <span>🕳️ 陷坑陷阱</span>
+      <span class="tool-key">[4] 放置陷坑(3🪵)</span>
+    </div>
+  </div>
+
+  <!-- 左下角事件日誌 -->
+  <div id="log-panel"></div>
+
+  <!-- 右下角營地製作與遺跡修復 -->
+  <div id="craft-panel">
+    <div class="panel-header">
+      <span>⚒️ 營地製作與遺跡修復</span>
+      <span id="poi-progress" style="font-size:11px; color:#9ca3af;">已照亮 0/6</span>
+    </div>
+    <div id="upgrade-list"></div>
+  </div>
+
+  <!-- 依相依順序載入各功能模組 -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/interaction.js"></script>
+  <script src="js/leap-bridge.js"></script>
+  <script src="js/ui-main.js"></script>
+</body>
+</html>
